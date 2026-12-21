@@ -2,7 +2,7 @@
 //  رسالة إلى بطل — جدار شكر ثلاثي الأبعاد | حملة يامال العز
 // =====================================================
 import * as THREE from 'three';
-import { firebaseConfig, SCHOOL, GRADES, EXTRA_BLOCKED_WORDS } from './config.js?v=3';
+import { firebaseConfig, SCHOOL, GRADES, EXTRA_BLOCKED_WORDS } from './config.js?v=4';
 
 const gsap = window.gsap;
 const $ = (s) => document.querySelector(s);
@@ -42,11 +42,12 @@ const norm = (s) => s.normalize('NFKC')
 const BLOCKED = new Set([
   'كلب', 'كلبه', 'كلاب', 'حمار', 'حماره', 'حيوان', 'حيوانه', 'غبي', 'غبيه', 'اغبيا', 'تافه', 'تافهه',
   'حقير', 'حقيره', 'زق', 'خرا', 'خرى', 'وسخ', 'وسخه', 'لعن', 'يلعن', 'لعنه', 'ملعون', 'قذر', 'قذره',
-  'منيوك', 'شرموط', 'شرموطه', 'عاهر', 'عاهره', 'زب', 'كس', 'طيز', 'نيك', 'سكس', 'خول', 'ورع', 'تفو',
+  'منيوك', 'شرموط', 'شرموطه', 'عاهر', 'عاهره', 'زب', 'كس', 'طيز', 'نيك', 'سكس', 'خول', 'تفو',
   'fuck', 'shit', 'bitch', 'sex', 'porn', 'damn', 'ass',
   ...EXTRA_BLOCKED_WORDS.map(norm)
 ]);
-const PREFIX = /^(وال|بال|فال|كال|لل|ال|يا|و|ف|ب|ل)/;
+// نزيل فقط «ال» و«يا» وما شابهها؛ إزالة حرف واحد (ف/و/ب/ل) كانت تحوّل كلمات سليمة مثل «فخرًا» إلى كلمات ممنوعة
+const PREFIX = /^(وال|بال|فال|كال|لل|ال|يا)/;
 
 function badWords(text) {
   const words = norm(text).split(/[^\p{L}]+/u).filter(Boolean);
