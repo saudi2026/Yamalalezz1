@@ -17,7 +17,7 @@ export const firebaseConfig = {
 export const SCHOOL = {
   name: "الإبتدائية الأولى بالدمام (طفولة مبكرة)",
   tagline: "طلاب وطالبات ومنسوبات المدرسة يكتبون لأبطال الوطن",
-  creditLabel: "إعداد مسؤولة الأمن الفكري",
+  creditLabel: "إعداد مسؤولة الوعي الفكري",
   designer: "أ. رهف الشيباني",
   principal: "أ. مها الشغيبي"
 };
