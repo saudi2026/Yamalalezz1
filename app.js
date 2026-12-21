@@ -2,7 +2,7 @@
 //  رسالة إلى بطل — جدار شكر ثلاثي الأبعاد | حملة يامال العز
 // =====================================================
 import * as THREE from 'three';
-import { firebaseConfig, SCHOOL, GRADES, EXTRA_BLOCKED_WORDS } from './config.js?v=1';
+import { firebaseConfig, SCHOOL, GRADES, EXTRA_BLOCKED_WORDS } from './config.js?v=2';
 
 const gsap = window.gsap;
 const $ = (s) => document.querySelector(s);
@@ -23,6 +23,7 @@ const TEX_W = 360, TEX_H = 450;
 // ---------- النصوص الثابتة ----------
 $('#tagline').textContent = SCHOOL.tagline;
 $('#schoolName').textContent = SCHOOL.name;
+if ($('#ldName')) $('#ldName').textContent = SCHOOL.name;
 $('#credits').innerHTML =
   `<span>${SCHOOL.name}</span><span class="dot"></span>` +
   `<span>${SCHOOL.creditLabel || 'إعداد'}: <b>${SCHOOL.designer}</b></span><span class="dot"></span>` +
